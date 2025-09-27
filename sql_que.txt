@@ -1,0 +1,391 @@
+	Q1. FO emp names whose city is mumbai
+	Q2. FO emp details who is working in Abad city
+
+	Q3. FO emp details who is working in pune city 
+	and his eid is 108.
+
+		Q4. FO emp details whos name is Ankit and should be 
+		belongs from Nagpur City.
+
+	Q5.  FO emp name and city whos salary is greater than 60k.
+             select ename,city from emp where sal>60000,
+
+	Q6.  FO emp details who is working in pune city 
+	and salary should be greater than  70k.
+
+	select * from emp where city=pune and sal>70k;
+
+	
+	Q7. FO emp details who belongs from either pune city 
+	or his salary should be less than 50K. 
+
+	select * from emp where city = pune  or  sal<50k;
+
+	Q8. FO active customers from Sakila DB?
+        select * from customer where Active=1;
+
+	Q9. FO which customer belongs to store 1.
+
+	Q10. FO which customer belongs to store 2.
+
+	Q11. FO actors full name whose first name is DAN?
+
+	Q12. FO actors detail whose first name is ADAM 
+	and lastname is GRANT?
+	
+	Q13. FO emp details whose sal range in 20k to 50k.
+        greter than 20k and less than 50k 
+
+	
+	Q14. FO emp details who is belongs from Mumbai city 
+	and their salary is in range in 50k to 80k. 
+ 	  
+
+	Q15. FO emp details whose salary is 
+	10k , 20K , 30k , 40k and 50k?
+
+	sal = 10k or sal=20k .................
+
+	Q16. FO emp details who belongs from pune city 
+	and their salary should be 20k , 40k and 60K? 
+
+	Q17. Remove address column from emp table ?
+	
+	Q18. Add column eid in emp table ?
+
+	Q19. Change the datatype to varchar of full_add col.
+
+	Q20. Increase the limit of ename from emp table.
+
+	Q21. change col name of eid to emp_id and ename to emp_name.
+
+  	alter table emp rename column old_col to new_col;
+
+	Q22. Fill values in new addedd col.
+
+	Q23. Fill values of new cols in previous data. 
+
+	Q24. Add col email_id in emp table and add email id of all the employees?
+
+	Q25. Delete the last record from the emp table.
+
+	Q26. Sort the data of emp table based on emp_name.
+
+	Clause:- order by col_name
+	
+	Select * from emp order by emp_name;
+
+	Q27. Sort the data of emp table based on emp_name in descending order.
+
+	Q28. FO emp name who are working in pune city and their salary should be 50k
+	     Also sort this data based on emp name.
+
+	Q29. FO emp name who belongs from mumbai city and their salary should be 30k to 80k
+	     and sort this data in descending order based on salary.
+
+	Q30. FO emp name and their cities whose salry is in range of 20k to 70k
+		and sort this data order based on city.
+
+	Q31. Display only 1st record from emp table. => limit 
+
+	Q32. Display top 5 records from emp table. 
+
+	Q33. FO equivalent fun of limit.(Search it)
+
+	Q34. Display last record from emp table.(combo)
+	
+	Q35. FO last record inserted in emp table.
+
+	Q36. FO emp name whose salary is not in 10k to 20k. 
+
+		less than 10k and greater than 20k
+
+	Q37. FO average salary of all emp.
+
+         avg= all sal / no of entries 
+
+	Q38. FO average salary of emp who are working in pune city.
+
+	Q39. FO how many emp are in emp table. 
+	
+	Q40. FO how many emp are working in pune city.
+
+	Q41. FO how many emp are working in pune city and whose sal range in 20k to 50k.
+
+	Q42. FO minimum and maximum sal from emp table. -> min(sal), max(sal)
+
+	Q43. FO minimum and maximum sal of employees who are working in Mumbai city and their 
+		sal should be 20k , 30k , and 50k.
+
+	Q44. Print the employees name and city name in upper case. -> upper(ename)
+
+	Q45. Print the employees name and city name in lower case. -> lower(ename)
+
+	Vishal PST IT Solutions -> substring(colname,14,9 )
+
+	Q46. Display all actors first name in upper case and last name in lower case. From SDB.
+
+	Q47. Show unique city names in emp table.
+
+	Q48. Display unique records from emp table.
+
+	Q49. FO how many emp working in pune city and display their total salary.
+
+	Use SUM(sal) for total salary
+
+	Q50. FO emp name whos name start with R. 
+	Q51. FO emp name whos name end with l.   
+	Q52. FO emp name whos name contain 'sh'   
+
+	------------------------------------------------------------------
+
+	Create table Emp :- 
+
+        Eid , Ename , Age , Sal, city , Dept
+	
+	101, Raj,  23,    40k, Pune, HR
+	102, Ankit,24, 50k, Mumbai, HR
+	103, Mahesh,  46, 60k, Pune,IT
+	104, Rahul, 43, 70k, Hyd, ,Admin
+	105, Pooja, 34, 80k, Abad, IT
+
+
+	Q53. FO emp name whos is working in HR department.
+
+	Q54. FO emp who is  working in pune city and belongs from IT department.
+
+	Q55. FO how many + Q.54
+	
+	Q56. FO average salary of emp who are belongs from HYd city and working in IT dept.
+	
+	group by -> conditions 
+1. col used in group by only that col used in select 
+2. if we need to use othr col which is not mentioned in group by then we need to use aggregated functions on that col
+
+	Q57. Display all department name along with no of emp working in it.
+
+	Q58. Display all City name along with no of emp working in it.
+
+	Q59. FO department wise average salary. 
+
+	Q60. FO department wise minimun and maximum salary of the employees.
+
+	Q61. FO city wise minimun and maximum salary of the employees.
+
+	Q62. FO no of emp who are working in any department but should be from pune city.
+
+	Q63. FO department wise total salary. (add increment column and fill some values)
+	
+	Q64. Compare output of Q60 and Q61. using union and union all
+
+	Q65. FO country details from country table of the below countries
+		 afghanistan, bangladesh and china.
+
+	Q66. List the name of actors having unique last names.
+
+	Q67. FO monthly salary of the emp from emp table.
+
+	Q68. Display all the department names. 
+
+	Q69. Q68 + where no of emp are less than 2.
+
+	EMPLOYEE
+	---------
+	EID Ename Dept Salary 			
+	101 Raj   IT    30k
+	102 Ajay  HR	40k
+	103 shubh IT    50k
+	104 Rohit Admin 60k
+	105 Pooja Mkt   70k
+	106 Sapna HR    80k
+	101 Raj   IT    30k
+	103 shubh IT    50k	
+
+
+	Q70. Display all the department names where no of emp are greater than 1.
+
+	Q71. Display all city names where no of emp are greater than 2.
+
+	Q72. FO duplicate records from employee table. 
+	
+	Q72A. FO count of that duplicate records.
+
+	Q73. Display student details alog with total_marks fo the students.
+
+	STUDENT
+	-------
+	Roll_no Stud_name City, Eng, Math, Sci, Gender
+
+	101	Raj	Pune	50    60    70    M
+	102     Ajay	Mumbai  54    32    43    M
+	103	Sapna	Bang	23    67    54	  F
+	104	Rohit	Abd     12    21    13    M
+
+	Q74. Q73 + We have to provide grades on the basis of their total marks and condition is :-
+
+	If total_marks  = 150 => A
+	If total_marks  = 150 to 100 => B
+	If total_marks  = 100 to 60 => C
+	If total_marks  are below 60 => Fail
+
+	select * , CASE
+	when total_marks >=150 then "A"
+	when total_marks >=100 and total_marks <150 then "B"
+	when total_marks >=60 and total_marks <100 then "C"
+	Else "Fail"
+
+	END as Student_grades 
+	from student ;
+
+	Q75. Replace M to Male and F to female.
+
+	Q76. We have to sort students on gender when no of male students are more than 10
+	     If not then sort on student name.
+	
+	Q77.  Change M with Male and F with female permanantly in student table.
+		Use CASE in UPDATE Query
+
+	Hint:-
+	If no of male students >=10 then sort on gender 
+	Else sort on Stud_name 
+	
+	Select * from students order by 
+	CASE
+	when (select count(*) from students where gender='M') >=10  then gender
+	Else  Stud_name 
+	END
+
+	
+	Q77A.  Change M with Male and F with female permanantly in student table.
+		Use CASE in UPDATE Query
+
+	Q78. FO highest salary from emp table. 
+
+	Q79. FO emp name who is taking highest salary. SUB Q
+
+	Q80. FO second highest salary from emp table. 
+	
+	Hint :-  where sal != (80000)
+			   <>
+
+	Q81. FO third highest salary from emp table. 
+
+	Q82 Create below tables 
+	
+	Emp			========		Dept
+	Eid ,Ename, Age, sal ,City 		Did, Dname , eid 
+
+	Q83. FO name of employee who is taking max sal.
+
+	select ename from emp where sal = (select max(sal) from emp);
+
+	Q84. FO employee's department name who is taking max sal. (using subquery)
+
+	select dname from dept where eid IN (select eid from emp where sal = (select max(sal) from emp));
+	
+	Emp			
+	Eid ,Ename, Age, sal ,City, dname 
+
+	Q85. FO department name and no of emp working in that department.	
+
+	Q86. Display all the department names where no of employees are less than 2.
+
+
+	Emp			            		Dept
+	Eid ,Ename, Age, sal ,City 		Did, Dname , eid 
+	101 Raj     23   50   pune              D1    HR      101
+        102 Vishal  24   60   Mumbai            D2    IT       102
+        103 Mahesh  34   80   Abad              D3    Admin    104
+        104 Rahul   45   70   Pune              D4    Mkt      105
+        105 Pooja   54   60   Mumbai		D5    HK       ___
+
+
+	Q87. FO emp names working in a department.
+
+	Q88.  FO each emp working in a department. 
+
+
+	Q89. FO each depart where emp are working.
+	
+		Assignment - sub query 
+	
+Q90. FO ename of employees who worked from pune city.
+
+Q91. FO Department name of the employees who worked from pune city.
+
+Q92. FO Department name of the employees whos salary is in 40k to 60k.
+
+Q93. FO Department name of the employees who belongs from mumbai city and salary is in 50k to 80k.
+
+Q94. FO employee name who belongs from HR and IT department. 
+
+
+Join Start 
+
+Q. FO emp name and dname from both table 
+
+
+	Q90. FO firstname , lastname and Address of each staff members. (SDb) All staff members 
+
+	Q91. FO each emp working in each department. 
+
+	Q92. FO total amount by each staff members in august 2005. (SDb)	
+
+	Output:-
+	
+	staff_name Total_amount 
+	Raj		10000
+	Ankit		15000
+
+	like "2005-05%"
+
+	Q93. FO how many copies of 'Hunchback Impossible' exists in inventory system.
+
+
+	Q94. FO film name which is getting highest revenue for video renting organisation. (highest amount)
+
+	select title
+	from film f inner join Inventory I on f.film_id=I.film_id
+	inner join rental r on i.inventory_id = r.inventory_id 
+	inner join  payment p r.rental_id = p.rental_id
+	group by title 
+	order by sum(amount) desc 
+	limit 1;
+
+	Q95. FO full name of the customer who have rented sci-fi movies more than 2 times.
+
+ customer_name , movie name , count(rentalid) , 
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+
+

@@ -1,0 +1,278 @@
+1. Aggregate Functions
+These functions perform calculations on a set of rows and return a single result.
+
+1.1 COUNT()
+Definition: Counts the number of rows.
+Syntax: COUNT(expression)
+Example:
+sql
+
+SELECT COUNT(*) AS total_employees FROM employees;
+1.2 SUM()
+Definition: Returns the sum of a numeric column.
+Syntax: SUM(expression)
+Example:
+sql
+
+SELECT SUM(salary) AS total_salary FROM employees;
+1.3 AVG()
+Definition: Returns the average value of a numeric column.
+Syntax: AVG(expression)
+Example:
+sql
+
+SELECT AVG(salary) AS avg_salary FROM employees;
+1.4 MIN()
+Definition: Returns the smallest value in a column.
+Syntax: MIN(expression)
+Example:
+sql
+
+SELECT MIN(salary) AS min_salary FROM employees;
+1.5 MAX()
+Definition: Returns the largest value in a column.
+Syntax: MAX(expression)
+Example:
+sql
+
+SELECT MAX(salary) AS max_salary FROM employees;
+
+2. String Functions
+These functions operate on string values.
+
+2.1 CONCAT()
+Definition: Concatenates two or more strings.
+Syntax: CONCAT(string1, string2, ...)
+Example:
+sql
+
+SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM employees;
+2.2 LENGTH()
+Definition: Returns the length of a string in bytes.
+Syntax: LENGTH(string)
+Example:
+sql
+
+SELECT LENGTH(first_name) AS name_length FROM employees;
+2.3 LOWER() / UPPER()
+Definition: Converts a string to lowercase or uppercase.
+Syntax:
+LOWER(string)
+UPPER(string)
+Example:
+sql
+
+SELECT LOWER(first_name) AS lower_name, UPPER(last_name) AS upper_name FROM employees;
+2.4 SUBSTRING()
+Definition: Extracts a substring from a string.
+Syntax: SUBSTRING(string, start_position, length)
+Example:
+sql
+
+SELECT SUBSTRING(first_name, 1, 3) AS short_name FROM employees;
+2.5 REPLACE()
+Definition: Replaces occurrences of a substring within a string.
+Syntax: REPLACE(string, old_substring, new_substring)
+Example:
+sql
+
+SELECT REPLACE(first_name, 'a', '@') AS modified_name FROM employees;
+2.6 TRIM()
+Definition: Removes leading and trailing spaces from a string.
+Syntax: TRIM(string)
+Example:
+sql
+
+SELECT TRIM('   Hello World   ') AS trimmed_text;
+
+3. Date and Time Functions
+These functions operate on date and time values.
+
+3.1 NOW()
+Definition: Returns the current date and time.
+Syntax: NOW()
+Example:
+sql
+
+SELECT NOW() AS current_datetime;
+3.2 CURDATE() / CURTIME()
+Definition: Returns the current date or time.
+Syntax:
+CURDATE()
+CURTIME()
+Example:
+sql
+
+SELECT CURDATE() AS today, CURTIME() AS current_time;
+3.3 DATE()
+Definition: Extracts the date part of a datetime.
+Syntax: DATE(datetime)
+Example:
+sql
+
+SELECT DATE(NOW()) AS current_date;
+3.4 YEAR() / MONTH() / DAY()
+Definition: Extracts the year, month, or day from a date.
+Syntax:
+YEAR(date)
+MONTH(date)
+DAY(date)
+Example:
+sql
+
+SELECT YEAR(hire_date) AS hire_year, MONTH(hire_date) AS hire_month FROM employees;
+3.5 DATEDIFF()
+Definition: Returns the difference in days between two dates.
+Syntax: DATEDIFF(date1, date2)
+Example:
+sql
+
+SELECT DATEDIFF('2024-12-31', '2024-01-01') AS days_difference;
+
+4. Mathematical Functions
+These functions perform mathematical operations.
+
+4.1 ABS()
+Definition: Returns the absolute value of a number.
+Syntax: ABS(number)
+Example:
+sql
+
+SELECT ABS(-100) AS absolute_value;
+4.2 ROUND()
+Definition: Rounds a number to a specified number of decimal places.
+Syntax: ROUND(number, decimal_places)
+Example:
+sql
+
+SELECT ROUND(123.4567, 2) AS rounded_number;
+4.3 FLOOR() / CEIL()
+Definition: Rounds a number down or up to the nearest integer.
+Syntax:
+FLOOR(number)
+CEIL(number)
+Example:
+sql
+
+SELECT FLOOR(123.45) AS floor_value, CEIL(123.45) AS ceil_value;
+4.4 POWER()
+Definition: Returns the value of a number raised to a power.
+Syntax: POWER(number, power)
+Example:
+sql
+
+SELECT POWER(2, 3) AS result;
+
+5. Conditional Functions
+These functions return values based on conditions.
+
+Which Should You Use?
+Use IF for simple binary logic.
+Use CASE for more complex, multi-condition logic. It's more readable and scalable.
+
+5.1 IF()
+Definition: Returns a value based on a condition.
+Syntax: IF(condition, value_if_true, value_if_false)
+Example:
+sql
+
+SELECT IF(salary > 50000, 'High', 'Low') AS salary_category FROM employees;
+
+Using IF with Multiple Conditions
+Query:
+
+Que. An employee is in the "IT" department and has a salary greater than 50,000 → Result: "Eligible for Bonus".Otherwise → Result: "Not Eligible".
+
+SELECT 
+    emp_name,
+    IF(department = 'IT' AND salary > 50000, 'Eligible for Bonus', 'Not Eligible') AS bonus_status
+FROM employees;
+
+5.2 CASE
+Definition: Returns a value based on multiple conditions.
+Syntax:
+sql
+
+CASE 
+  WHEN condition1 THEN result1
+  WHEN condition2 THEN result2
+  ELSE result3
+END
+Example:
+sql
+
+SELECT 
+  emp_name,
+  CASE 
+    WHEN salary > 50000 THEN 'High'
+    WHEN salary BETWEEN 30000 AND 50000 THEN 'Medium'
+    ELSE 'Low'
+  END AS salary_category
+FROM employees;
+
+One Example ON both IF and CASE 
+Example : Combining AND and OR with Parentheses
+Check if an employee is from the "Finance" department and either their salary is greater than 70,000 or they have more than 10 years of experience.
+
+Using IF :- 
+
+SELECT 
+    emp_name,
+    IF(department = 'Finance' AND (salary > 70000 OR years_experience > 10), 'High Performer', 'Regular Performer') AS performance_status
+FROM employees;
+
+
+Using CASE for Complex Logic :- 
+For even more complex conditions, it is better to use the CASE statement instead of IF. The CASE statement allows for greater readability and handles multiple conditions more clearly.
+
+
+SELECT 
+    emp_name,
+    CASE 
+        WHEN department = 'Finance' AND (salary > 70000 OR years_experience > 10) THEN 'High Performer'
+        ELSE 'Regular Performer'
+    END AS performance_status
+FROM employees;
+
+
+6. JSON Functions
+These functions operate on JSON data.
+
+6.1 JSON_EXTRACT()
+Definition: Extracts a value from JSON data.
+Syntax: JSON_EXTRACT(json_doc, path)
+Example:
+sql
+
+SELECT JSON_EXTRACT('{"name": "John", "age": 30}', '$.name') AS extracted_value;
+
+7. Utility Functions
+7.1 COALESCE()
+Definition: Returns the first non-NULL value from a list.
+Syntax: COALESCE(value1, value2, ...)
+Example:
+sql
+
+SELECT COALESCE(NULL, NULL, 'Hello') AS first_non_null;
+7.2 ISNULL()
+Definition: Checks if a value is NULL.
+Syntax: ISNULL(value)
+Example:
+sql
+
+SELECT ISNULL(NULL) AS is_null_value;
+
+
+-----------------------------------------------------------------
+
+Range Operators in SQL :-
+
+Operator	Description	                        Example
+BETWEEN	    Checks if value is within a range	salary BETWEEN 40000 AND 60000
+NOT BETWEEN	Checks if value is outside a range	salary NOT BETWEEN 40000 AND 60000
+IN	        Checks if value is in a list    	department IN ('HR', 'IT')
+NOT IN	    Checks if value is not in a list	department NOT IN ('HR', 'IT')
+LIKE	    Pattern matching	                emp_name LIKE 'A%'
+NOT LIKE	Pattern not matching	            emp_name NOT LIKE '%e'
+IS NULL	    Checks for NULL	                    department IS NULL
+IS NOT NULL	Checks for not NULL	                department IS NOT NULL

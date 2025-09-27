@@ -1,0 +1,60 @@
+In MySQL, window functions are used to perform calculations across a set of rows that are related to the current row. These calculations do not collapse the result set into a single row, as aggregate functions like SUM() or COUNT() do. Instead, they allow you to perform calculations while preserving the original rows in the result set.
+
+Here’s an explanation of all window functions in MySQL with simple examples.
+
+1. ROW_NUMBER()
+Assigns a unique sequential number to rows within a partition of the result set.
+
+Example: List employees with a unique rank based on their department.
+
+sql
+Copy code
+SELECT 
+    emp_name, department, salary,
+    ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS rank
+FROM employee;
+Explanation:
+
+PARTITION BY department: Resets the numbering for each department.
+ORDER BY salary DESC: Assigns ranks based on salary in descending order.
+emp_name	department	salary	rank
+Alice	HR	60000	1
+Bob	IT	90000	1
+Charlie	IT	80000	2
+2. RANK()
+Similar to ROW_NUMBER(), but if there’s a tie, it assigns the same rank and skips the next rank(s).
+
+Example: Rank employees by salary in their department, considering ties.
+
+sql
+Copy code
+SELECT 
+    emp_name, department, salary,
+    RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rank
+FROM employee;
+Explanation:
+
+Tied salaries will have the same rank, and the next rank will be skipped.
+emp_name	department	salary	rank
+Alice	HR	60000	1
+Bob	IT	90000	1
+Charlie	IT	90000	1
+David	IT	80000	3
+3. DENSE_RANK()
+Like RANK(), but without skipping ranks when there are ties.
+
+Example: Dense rank employees by salary in their department.
+
+sql
+Copy code
+SELECT 
+    emp_name, department, salary,
+    DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rank
+FROM employee;
+Output:
+
+emp_name	department	salary	rank
+Alice	HR	60000	1
+Bob	IT	90000	1
+Charlie	IT	90000	1
+David	IT	80000	2
